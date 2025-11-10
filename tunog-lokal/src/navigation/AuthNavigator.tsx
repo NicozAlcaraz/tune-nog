@@ -1,0 +1,22 @@
+import React from 'react';
+import { createStackNavigator } from '@react-navigation/stack';
+import OnboardingScreen from '../screens/auth/OnboardingScreen';
+import LoginScreen from '../screens/auth/LoginScreen';
+import SignUpScreen from '../screens/auth/SignUpScreen';
+import ArtistSetupScreen from '../screens/auth/ArtistSetupScreen';
+import { AuthStackParamList } from './types';
+
+const Stack = createStackNavigator<AuthStackParamList>();
+
+const AuthNavigator = () => {
+  return (
+    <Stack.Navigator screenOptions={{ headerShown: false }}>
+      <Stack.Screen name="Onboarding" component={OnboardingScreen} />
+      <Stack.Screen name="Login" component={LoginScreen} />
+      <Stack.Screen name="SignUp" component={SignUpScreen} />
+      <Stack.Screen name="ArtistSetup" component={ArtistSetupScreen} />
+    </Stack.Navigator>
+  );
+};
+
+export default AuthNavigator;
